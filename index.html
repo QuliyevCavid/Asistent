@@ -20,6 +20,10 @@ form{display:flex;flex-wrap:wrap;gap:8px}form input[type=text],#login input{flex
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.row input{flex:1 1 180px}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f766e">
 </head>
 <body>
 <main>
@@ -102,5 +106,6 @@ $('out').onclick=()=>sb.auth.signOut();
 $('f').onsubmit=async e=>{e.preventDefault();const title=$('t').value.trim();if(!title||!sb)return;
   const {error}=await sb.from('tasks').insert({title,due:$('w').value});if(error)return fail();$('f').reset();$('err').textContent='';await load()};
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
